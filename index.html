@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clariflow — AI-Powered Project Brief Review Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== PAGE 1: INTRO / SPLASH SCREEN ==================== -->
+  <section id="page-intro" class="page page-intro active" aria-label="Clariflow Intro">
+    <div class="intro-bg-glow"></div>
+    <div class="intro-card">
+      <div class="intro-logo-wrap">
+        <img src="public/logo.png" alt="Clariflow Logo" class="intro-logo" />
+      </div>
+
+      <!-- Wordmark "Clariflow" with letter-by-letter burst animation -->
+      <h1 class="wordmark" id="burst-wordmark" aria-label="Clariflow">
+        <span class="wm-navy">C</span><span class="wm-navy">l</span><span class="wm-navy">a</span><span class="wm-navy">r</span><span class="wm-navy">i</span><span class="wm-blue">f</span><span class="wm-blue">l</span><span class="wm-blue">o</span><span class="wm-blue">w</span>
+      </h1>
+
+      <!-- Tagline fading in underneath -->
+      <p class="intro-tagline">Clariflow doesn't guess. It asks.</p>
+
+      <!-- Info from second screenshot below the logo/wordmark -->
+      <div class="intro-divider"></div>
+      <p class="intro-platform-title">AI-Powered Project Brief Review Platform</p>
+      <div class="intro-pill">Clarify before you code.</div>
+
+      <!-- Click to continue button -->
+      <div class="intro-actions">
+        <button id="btn-continue" class="btn-primary btn-continue" type="button">
+          Click to continue
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Skip button at the bottom of the intro page for repeat visitors -->
+    <div class="intro-skip-wrap">
+      <button id="btn-skip-intro" class="btn-skip" type="button">
+        Skip intro →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: INPUT PAGE ==================== -->
+  <section id="page-input" class="page page-input" aria-label="Clariflow Input">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0" title="Back to Intro">
+          <img src="public/logo.png" alt="Clariflow" class="brand-logo" />
+          <span class="brand-name">Clariflow</span>
+          <span class="brand-sep">|</span>
+          <span class="brand-sub">Clarify before you code.</span>
+        </div>
+        <nav class="topnav-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#features">Features</a>
+        </nav>
+        <div class="topnav-right">
+          <span class="badge-private">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Private by default
+          </span>
+          <button id="btn-focus-input" class="btn-primary btn-sm" type="button">Start reviewing</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="input-main">
+      <!-- Hero + Mini Preview Card -->
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-pill">Clariflow doesn't guess. It asks.</span>
+          <h2 class="hero-title">Turn a vague request into a clear brief.</h2>
+          <p class="hero-desc">
+            Paste what your client sent. Clariflow separates what's confirmed from what's unclear or missing — before development begins.
+          </p>
+          <div class="hero-cta-row">
+            <button id="btn-scroll-review" class="btn-primary" type="button">Review a request ↓</button>
+            <button id="btn-hero-sample" class="btn-outline" type="button">Try a sample request</button>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="preview-header">
+            <span>Client Message → Structured Brief</span>
+            <span class="evidence-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Evidence-locked
+            </span>
+          </div>
+          <div class="preview-quote">
+            "We need a <mark class="hl-amber">modern</mark> website for our clinic <mark class="hl-amber">ASAP</mark> with a booking form."
+          </div>
+          <div class="preview-arrow">↓</div>
+          <div class="preview-pills">
+            <div class="pv-pill pv-green">
+              <strong>✓ Confirmed</strong>
+              <span>Booking form</span>
+            </div>
+            <div class="pv-pill pv-amber">
+              <strong>? Unclear</strong>
+              <span>"Modern" style</span>
+            </div>
+            <div class="pv-pill pv-red">
+              <strong>! Missing</strong>
+              <span>Exact deadline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Input Card -->
+      <div class="input-card" id="input-card-anchor">
+        <div class="input-card-header">
+          <div>
+            <h3>Start with a client request</h3>
+            <p>Paste the message you received from your client (chat, email, or voice-note transcript).</p>
+          </div>
+          <span class="char-counter" id="char-counter">0 characters</span>
+        </div>
+
+        <textarea
+          id="client-request-input"
+          class="request-textarea"
+          rows="6"
+          placeholder="Paste the client's message from chat or email... (e.g., 'Hey! Can you help us build a modern website quickly? We want something simple that looks great...')"
+        ></textarea>
+
+        <div class="input-card-footer">
+          <div class="input-left-actions">
+            <button id="btn-try-sample" class="btn-outline btn-sm" type="button">Try a sample request</button>
+            <button id="btn-clear-input" class="btn-ghost btn-sm" type="button">Clear</button>
+          </div>
+          <button id="btn-analyze" class="btn-primary" type="button">
+            Analyze request →
+          </button>
+        </div>
+      </div>
+
+      <!-- Sample Chips -->
+      <div class="samples-bar">
+        <span class="samples-label">Samples:</span>
+        <button class="sample-chip" data-sample="website" type="button">Build a modern website quickly</button>
+        <button class="sample-chip" data-sample="clinic" type="button">Clinic website with booking form</button>
+        <button class="sample-chip" data-sample="uber" type="button">Need an app like Uber</button>
+        <button class="sample-chip" data-sample="cafe" type="button">Logo and branding for my cafe</button>
+      </div>
+
+      <!-- 5-Step Pipeline -->
+      <section id="how-it-works" class="pipeline-section">
+        <div class="section-heading">
+          <h3>How Clariflow works</h3>
+          <p>A repeatable 5-step workflow from raw message to signed-off brief.</p>
+        </div>
+        <div class="pipeline-grid">
+          <div class="pipe-card">
+            <div class="pipe-icon pipe-blue">1</div>
+            <h4>1. Extract</h4>
+            <p>Finds deliverables, dates and constraints</p>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-card">
+            <div class="pipe-icon pipe-amber">2</div>
+            <h4>2. Detect</h4>
+            <p>Flags vague words like 'modern' and 'ASAP'</p>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-card">
+            <div class="pipe-icon pipe-slate">3</div>
+            <h4>3. Label</h4>
+            <p>Confirmed, Unclear or Missing, with quotes</p>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-card pipe-highlight">
+            <div class="pipe-icon pipe-indigo">4</div>
+            <div class="pipe-title-row">
+              <h4>4. Verify</h4>
+              <span class="firewall-tag">Firewall</span>
+            </div>
+            <p>Every quote is checked against your original text. <strong>Nothing unsupported gets through.</strong></p>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-card">
+            <div class="pipe-icon pipe-green">5</div>
+            <h4>5. Generate</h4>
+            <p>Builds the brief, checklist and client questions</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="features-section">
+        <div class="section-heading">
+          <h3>Built for clarity without guesswork</h3>
+          <p>Every feature is designed to surface ambiguity before a single line of code is written.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h4>Assumption Firewall</h4>
+            <p>Blocks unsupported claims from appearing as confirmed facts and never fabricates quotes for missing items.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h4>Vague-Word Detection</h4>
+            <p>Flags subjective expressions like "modern", "simple", and "ASAP" directly inside the original request.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h4>Ready-to-Send Outputs</h4>
+            <p>Inline-editable project brief, interactive deliverables checklist, and tone-switched client questions.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>🔒 Runs in your browser. Nothing is stored.</span>
+    </footer>
+  </section>
+
+  <!-- ==================== TRANSITION OVERLAY ==================== -->
+  <div id="transition-overlay" class="transition-overlay" aria-hidden="true">
+    <div class="transition-card">
+      <img src="public/logo.png" alt="Clariflow" class="transition-logo" />
+      <h3>Running Assumption Firewall…</h3>
+      <p class="transition-sub">Verifying every quote against your original client request</p>
+      <div class="transition-steps">
+        <div class="t-step" data-step="1"><span class="t-dot"></span>1. Extracting deliverables & constraints</div>
+        <div class="t-step" data-step="2"><span class="t-dot"></span>2. Detecting vague expressions</div>
+        <div class="t-step" data-step="3"><span class="t-dot"></span>3. Labeling Confirmed, Unclear & Missing</div>
+        <div class="t-step" data-step="4"><span class="t-dot"></span>4. Verifying quotes (Firewall)</div>
+        <div class="t-step" data-step="5"><span class="t-dot"></span>5. Generating brief, checklist & questions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: OUTPUT PAGE ==================== -->
+  <section id="page-output" class="page page-output" aria-label="Clariflow Output">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="output-brand-home" role="button" tabindex="0">
+          <img src="public/logo.png" alt="Clariflow" class="brand-logo" />
+          <span class="brand-name">Clariflow</span>
+        </div>
+
+        <div class="readiness-pill" id="readiness-pill">
+          <span class="readiness-gauge" id="readiness-gauge"></span>
+          <span id="readiness-text">Readiness: 32/100 · 6 gaps to resolve</span>
+        </div>
+
+        <div class="topnav-right">
+          <span class="badge-private">🔒 Privacy-first: runs in your browser</span>
+          <span class="badge-firewall">🛡️ Assumption Firewall</span>
+          <button id="btn-new-request" class="btn-outline btn-sm" type="button">+ New request</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="output-main">
+      <!-- Verified Banner -->
+      <div class="verified-banner">
+        <span>✅ All quotes verified against the original text — no unsupported assumptions or fabricated quotes.</span>
+      </div>
+
+      <!-- Collapsible Original Request Bar -->
+      <div class="request-summary-bar">
+        <div class="request-summary-text" id="output-request-preview">
+          <strong>Your request:</strong> "Hey! Can you help us build a modern website quickly?..."
+        </div>
+        <button id="btn-toggle-full-req" class="btn-ghost btn-sm" type="button">Expand ⌄</button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="output-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="all" role="tab">Full Overview</button>
+        <button class="tab-btn" data-tab="analysis" role="tab">Analysis</button>
+        <button class="tab-btn" data-tab="brief" role="tab">Project Brief & Checklist</button>
+        <button class="tab-btn" data-tab="questions" role="tab">Questions for Client</button>
+      </div>
+
+      <!-- SECTION A: ANALYSIS (Original Request + Evidence Cards + Risk Preview & Client Reply) -->
+      <div class="output-section" data-section="analysis">
+        <div class="analysis-grid">
+          <!-- Left: Original Request Verbatim -->
+          <aside class="original-req-panel">
+            <div class="panel-header">
+              <h4>📄 Original Request</h4>
+              <span class="readonly-tag">Verbatim source</span>
+            </div>
+            <div class="original-req-body" id="highlighted-request-body"></div>
+            <div class="legend-row">
+              <span><i class="dot-amber"></i> Hover or click yellow words to clarify</span>
+              <span><i class="dot-blue"></i> Confirmed phrase</span>
+            </div>
+          </aside>
+
+          <!-- Center: Filter Pills + Evidence Cards -->
+          <div class="evidence-column">
+            <div class="filter-pills" id="filter-pills">
+              <button class="filter-pill active" data-filter="all" type="button">All <span id="count-all">0</span></button>
+              <button class="filter-pill" data-filter="confirmed" type="button"><i class="dot-green"></i> Confirmed <span id="count-confirmed">0</span></button>
+              <button class="filter-pill" data-filter="unclear" type="button"><i class="dot-amber"></i> Unclear <span id="count-unclear">0</span></button>
+              <button class="filter-pill" data-filter="missing" type="button"><i class="dot-red"></i> Missing <span id="count-missing">0</span></button>
+            </div>
+            <div class="evidence-cards" id="evidence-cards"></div>
+          </div>
+
+          <!-- Right: Risk Preview + Client Replied Box -->
+          <aside class="sidebar-right">
+            <div class="risk-card">
+              <span class="risk-label">Risk preview</span>
+              <h4>If you start now, these 3 gaps could cause rework</h4>
+              <ul class="risk-list" id="risk-list"></ul>
+            </div>
+
+            <div class="reply-card">
+              <h4>Client replied? Paste their answer</h4>
+              <textarea id="client-reply-input" class="reply-textarea" rows="4" placeholder="Paste the client's reply here..."></textarea>
+              <button id="btn-update-brief" class="btn-primary btn-full" type="button">↻ Update brief</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Extracted Requirement Categories -->
+        <div class="categories-block">
+          <div class="block-header">
+            <h3>Extracted Requirement Categories</h3>
+            <p>Only details supported by the original request are listed. Absent details are marked "To be confirmed".</p>
+          </div>
+          <div class="categories-grid" id="categories-grid"></div>
+        </div>
+      </div>
+
+      <!-- SECTION B: PROJECT BRIEF & DELIVERABLES CHECKLIST -->
+      <div class="output-section" data-section="brief">
+        <div class="brief-checklist-grid">
+          <!-- Project Brief -->
+          <div class="brief-panel">
+            <div class="panel-header-actions">
+              <div>
+                <h3>Your Project Brief</h3>
+                <p>Click any field to edit inline. Unresolved items remain marked "To be confirmed".</p>
+              </div>
+              <div class="btn-group">
+                <button id="btn-copy-brief" class="btn-primary btn-sm" type="button">Copy Brief</button>
+                <button id="btn-copy-md" class="btn-outline btn-sm" type="button">Copy Markdown</button>
+                <button id="btn-copy-email" class="btn-outline btn-sm" type="button">Copy Email</button>
+              </div>
+            </div>
+            <div class="brief-fields" id="brief-fields"></div>
+          </div>
+
+          <!-- Deliverables Checklist -->
+          <div class="checklist-panel">
+            <div class="panel-header-actions">
+              <div>
+                <h3>Deliverables Checklist</h3>
+                <p id="checklist-progress">0 of 6 completed</p>
+              </div>
+              <button id="btn-copy-checklist" class="btn-outline btn-sm" type="button">Copy Checklist</button>
+            </div>
+            <div class="checklist-items" id="checklist-items"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: QUESTIONS TO ASK YOUR CLIENT -->
+      <div class="output-section" data-section="questions">
+        <div class="questions-panel">
+          <div class="panel-header-actions">
+            <div>
+              <h3>Questions to Ask Your Client</h3>
+              <p>Edit any question inline, switch tone, and copy the prioritized list to send.</p>
+            </div>
+            <div class="btn-group">
+              <div class="tone-toggle" role="group" aria-label="Question tone">
+                <button class="tone-btn active" data-tone="friendly" type="button">Friendly</button>
+                <button class="tone-btn" data-tone="formal" type="button">Formal</button>
+              </div>
+              <button id="btn-copy-questions" class="btn-primary btn-sm" type="button">Copy all questions</button>
+            </div>
+          </div>
+
+          <div class="questions-columns" id="questions-columns"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
