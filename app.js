@@ -89,7 +89,7 @@
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     introTimer = setTimeout(() => {
       if (pages.intro.classList.contains("active")) showPage("input");
-    }, reduced ? 800 : 2800);
+    }, reduced ? 500 : 1800);
   }
   startIntroAutoAdvance();
 

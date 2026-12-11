@@ -52,7 +52,7 @@
     if (/\b(you will need|step \d+|boil|simmer|tablespoon|teaspoon|ingredients|preheat)\b/i.test(text)) {
       return false;
     }
-    const askRe = /\b(i need|we need|we want|we require|i'd like|looking for|can you|please|build me|make me|gen a|create a|need an?|want an?)\b/i;
+    const askRe = /\b(i need|we need|we want|we require|i'd like|looking for|can you|please|build|make|create|design|develop|fix|repair|wants?|needs?|would like|help)\b/i;
     const objRe = /\b(website|site|app|portal|platform|logo|store|dashboard|plumber|repair|fix|design|video|content|saas|product|system)\b/i;
     return askRe.test(text) && objRe.test(text);
   }
@@ -608,7 +608,7 @@
     if (!fetchFn) return analyze(text);
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), options.timeoutMs || 15000);
+    const timer = setTimeout(() => controller.abort(), options.timeoutMs || 6000);
     try {
       const resp = await fetchFn("/api/analyze", {
         method: "POST",
