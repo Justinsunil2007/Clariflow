@@ -222,9 +222,26 @@
 
     // At a glance
     const pickVal = (f) => (f ? f.value || f.quote || f.title : null);
-    const what = pickVal(res.findings.find((f) => f.category === "deliverable" && f.status === "confirmed")) || "Not stated";
-    const when = pickVal(res.findings.find((f) => f.category === "timeline" && f.status === "confirmed")) || "Not stated";
-    const budget = pickVal(res.findings.find((f) => f.category === "budget" && f.status === "confirmed")) || "Not stated";
+    const what =
+      pickVal(
+        res.findings.find(
+          (f) => f.status === "confirmed" && (f.category === "deliverable" || f.ruleId === "deliverable-lexicon")
+        )
+      ) || "Not stated";
+    const when =
+      pickVal(
+        res.findings.find(
+          (f) =>
+            f.status === "confirmed" &&
+            (f.category === "timeline" || f.category === "deadline" || /date|deadline|timeline|completion/i.test(f.title))
+        )
+      ) || "Not stated";
+    const budget =
+      pickVal(
+        res.findings.find(
+          (f) => f.status === "confirmed" && (f.category === "budget" || /budget/i.test(f.title))
+        )
+      ) || "Not stated";
     const biggestRisk = res.risks[0]?.title || "None";
 
     document.getElementById("at-a-glance-card").innerHTML = `
