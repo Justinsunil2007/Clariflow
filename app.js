@@ -221,9 +221,10 @@
     renderMessageBlocks(res);
 
     // At a glance
-    const what = res.findings.find((f) => f.category === "deliverable" && f.status === "confirmed")?.value || "Not stated";
-    const when = res.findings.find((f) => f.category === "timeline" && f.status === "confirmed")?.value || "Not stated";
-    const budget = res.findings.find((f) => f.category === "budget" && f.status === "confirmed")?.value || "Not stated";
+    const pickVal = (f) => (f ? f.value || f.quote || f.title : null);
+    const what = pickVal(res.findings.find((f) => f.category === "deliverable" && f.status === "confirmed")) || "Not stated";
+    const when = pickVal(res.findings.find((f) => f.category === "timeline" && f.status === "confirmed")) || "Not stated";
+    const budget = pickVal(res.findings.find((f) => f.category === "budget" && f.status === "confirmed")) || "Not stated";
     const biggestRisk = res.risks[0]?.title || "None";
 
     document.getElementById("at-a-glance-card").innerHTML = `
