@@ -37,6 +37,7 @@
   const DELIVERABLES = [
     { key: "online store", type: "store", synonyms: ["online store", "ecommerce", "e-commerce", "shopify store"] },
     { key: "saas", type: "saas", synonyms: ["saas"] },
+    { key: "rest api", type: "app", synonyms: ["rest api", "api", "microservices", "backend service"] },
     { key: "web app", type: "app", synonyms: ["web app", "webapp", "web application"] },
     { key: "mobile app", type: "app", synonyms: ["mobile app", "ios app", "android app"] },
     { key: "portal", type: "website", synonyms: ["customer portal", "logistics portal", "portal"] },
@@ -53,7 +54,7 @@
       return false;
     }
     const askRe = /\b(i need|we need|we want|we require|i'd like|looking for|can you|please|build|make|create|design|designing|develop|fix|repair|wants?|needs?|would like|help|start designing|should|must|use|thinking about adding|add|include)\b/i;
-    const objRe = /\b(website|site|app|application|landing page|portal|platform|logo|brand guide|store|dashboard|backend|database|chatbot|user roles|catalogue|catalog|plumber|repair|fix|design|video|content|saas|product|system)\b/i;
+    const objRe = /\b(website|site|app|application|landing page|portal|platform|logo|brand guide|store|dashboard|backend|database|chatbot|user roles|catalogue|catalog|plumber|repair|fix|design|video|content|saas|product|system|rest api|api|microservices?|backend service)\b/i;
     return askRe.test(text) && objRe.test(text);
   }
 
@@ -255,12 +256,34 @@
         }
       }
 
+      // Comma-separated capabilities after "able to"
+      for (const ableM of text.matchAll(/\bable to\s+([^.!?]+)/gi)) {
+        const parts = ableM[1].split(/,\s*|\s+and\s+/i).map((p) => cleanValue(p)).filter((p) => p.length > 3);
+        for (const p of parts) {
+          specificsCount++;
+          rawFindings.push({
+            id: nextId("f"),
+            status: "confirmed",
+            category: "feature",
+            title: `Feature: ${p}`,
+            value: p,
+            quote: p,
+            reason: "Explicitly requested capability.",
+            priority: "important",
+            options: [],
+            ruleId: "clause-able-to"
+          });
+        }
+      }
+
       // Common Features & Exclusions
       const commonFeatures = [
         "shopping cart", "checkout", "contact form", "appointment booking", "live chat",
         "product catalogue", "product catalog", "product listings", "customer registration",
         "online ordering", "search", "personal expenses", "basic brand guide", "brand guide",
-        "email address", "support issue"
+        "email address", "support issue", "order tracking", "push notifications",
+        "low-stock notifications", "inventory reports", "jwt authentication",
+        "crud operations", "api documentation"
       ];
       for (const cf of commonFeatures) {
         const m = text.match(new RegExp(`\\b${cf}\\b`, "i"));
@@ -697,7 +720,38 @@
         rawFindings.push({ id: nextId("f"), status: "unclear", category: "quality", title: `Vague performance: "${vp[0]}"`, value: "To be confirmed", quote: vp[0], reason: "Needs measurable target.", priority: "important", options: ["Define response-time / user target"], ruleId: "vague-performance" });
       }
 
-      // Undecided alternatives (CF015) & Future-phase (CF025) & Existing hosting (CF027)
+      // Undecided budget/payment ("haven't decided the budget...")
+      const undecidedM = text.match(/\bhaven't decided\s+([^.!?]+)/i);
+      if (undecidedM) {
+        if (/\bbudget\b/i.test(undecidedM[1])) {
+          rawFindings.push({
+            id: nextId("f"),
+            status: "unclear",
+            category: "budget",
+            title: "Undecided budget",
+            value: "To be confirmed",
+            quote: undecidedM[0],
+            reason: "Client explicitly stated they have not decided the budget yet.",
+            priority: "blocker",
+            options: ["Share target budget range"],
+            ruleId: "budget-undecided"
+          });
+        }
+        if (/\bpayment\b/i.test(undecidedM[1])) {
+          rawFindings.push({
+            id: nextId("f"),
+            status: "unclear",
+            category: "integration",
+            title: "Undecided payment gateway",
+            value: "To be confirmed",
+            quote: undecidedM[0],
+            reason: "Client has not decided the preferred payment gateway yet.",
+            priority: "important",
+            options: ["Stripe", "Razorpay", "PayPal"],
+            ruleId: "payment-undecided"
+          });
+        }
+      }
       const altM = text.match(/\beither\s+([a-zA-Z0-9\s]+?)\s+or\s+([a-zA-Z0-9\s]+?)(?:[.,]|$)/i);
       if (altM) {
         rawFindings.push({ id: nextId("f"), status: "unclear", category: "constraint", title: `Undecided technology choice: ${altM[1].trim()} or ${altM[2].trim()}`, value: "To be confirmed", quote: altM[0].replace(/[.,]+$/, ""), reason: "Client has not decided between alternatives.", priority: "blocker", options: [altM[1].trim(), altM[2].trim()], ruleId: "undecided-alternative" });

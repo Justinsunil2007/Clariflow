@@ -1,7 +1,7 @@
 {
   "dataset": "Clariflow Core Evaluation Dataset",
   "mode": "gemini",
-  "timestamp": "2026-12-13T11:53:53.214Z",
+  "timestamp": "2026-12-13T12:32:14.354Z",
   "summary": {
     "total": 30,
     "passed": 30,
