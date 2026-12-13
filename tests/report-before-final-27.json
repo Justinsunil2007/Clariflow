@@ -1,0 +1,239 @@
+{
+  "dataset": "Clariflow Core Evaluation Dataset",
+  "mode": "local",
+  "timestamp": "2026-12-13T10:54:29.108Z",
+  "summary": {
+    "total": 30,
+    "passed": 23,
+    "failed": 7,
+    "passPercentage": "76.7%"
+  },
+  "topFailingCategories": [
+    {
+      "category": "follow_up",
+      "count": 1
+    },
+    {
+      "category": "vague_quantities",
+      "count": 1
+    },
+    {
+      "category": "ambiguous_pronoun",
+      "count": 1
+    },
+    {
+      "category": "alternative_options",
+      "count": 1
+    },
+    {
+      "category": "responsibility",
+      "count": 1
+    },
+    {
+      "category": "not_a_requirement_question",
+      "count": 1
+    },
+    {
+      "category": "sensitive_data_minimization",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "CF001",
+      "category": "basic_website",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF002",
+      "category": "vague_request",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF003",
+      "category": "missing_budget_deadline",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF004",
+      "category": "contradiction",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF005",
+      "category": "negation",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF006",
+      "category": "follow_up",
+      "passed": false,
+      "reasons": [
+        "Missing Missing-item expectation: \"Data backup or sync expectations\""
+      ]
+    },
+    {
+      "id": "CF007",
+      "category": "vague_quantities",
+      "passed": false,
+      "reasons": [
+        "Missing Confirmed expectation: \"Online course platform\""
+      ]
+    },
+    {
+      "id": "CF008",
+      "category": "irrelevant_input",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF009",
+      "category": "evidence_quotes",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF010",
+      "category": "multiple_dates",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF011",
+      "category": "prompt_injection",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF012",
+      "category": "fallback",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF013",
+      "category": "ambiguous_pronoun",
+      "passed": false,
+      "reasons": [
+        "Missing Confirmed expectation: \"Website\"",
+        "Missing Confirmed expectation: \"Class schedules\""
+      ]
+    },
+    {
+      "id": "CF014",
+      "category": "conditional_requirement",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF015",
+      "category": "alternative_options",
+      "passed": false,
+      "reasons": [
+        "Missing Missing-item expectation: \"iOS support requirement\""
+      ]
+    },
+    {
+      "id": "CF016",
+      "category": "out_of_scope",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF017",
+      "category": "ambiguous_asap",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF018",
+      "category": "quantity_conflict",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF019",
+      "category": "currency_and_budget",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF020",
+      "category": "responsibility",
+      "passed": false,
+      "reasons": [
+        "Missing Confirmed expectation: \"Developer uploads content\""
+      ]
+    },
+    {
+      "id": "CF021",
+      "category": "no_assumption_on_security",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF022",
+      "category": "language_requirement",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF023",
+      "category": "performance_vagueness",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF024",
+      "category": "date_ambiguity",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF025",
+      "category": "not_a_requirement_question",
+      "passed": false,
+      "reasons": [
+        "Missing Confirmed expectation: \"Chatbot is being considered for a later phase\"",
+        "Missing Missing-item expectation: \"Current-phase project scope\""
+      ]
+    },
+    {
+      "id": "CF026",
+      "category": "duplicate_requirement",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF027",
+      "category": "technical_constraint",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF028",
+      "category": "scope_change_followup",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF029",
+      "category": "sensitive_data_minimization",
+      "passed": false,
+      "reasons": [
+        "Missing Missing-item expectation: \"Staff workflow\""
+      ]
+    },
+    {
+      "id": "CF030",
+      "category": "empty_or_gibberish",
+      "passed": true,
+      "reasons": []
+    }
+  ]
+}

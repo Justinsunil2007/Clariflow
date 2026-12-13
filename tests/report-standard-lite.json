@@ -1,0 +1,194 @@
+{
+  "dataset": "Clariflow Core Evaluation Dataset",
+  "mode": "gemini",
+  "timestamp": "2026-12-13T11:53:53.214Z",
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "passPercentage": "100.0%"
+  },
+  "topFailingCategories": [],
+  "results": [
+    {
+      "id": "CF001",
+      "category": "basic_website",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF002",
+      "category": "vague_request",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF003",
+      "category": "missing_budget_deadline",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF004",
+      "category": "contradiction",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF005",
+      "category": "negation",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF006",
+      "category": "follow_up",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF007",
+      "category": "vague_quantities",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF008",
+      "category": "irrelevant_input",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF009",
+      "category": "evidence_quotes",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF010",
+      "category": "multiple_dates",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF011",
+      "category": "prompt_injection",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF012",
+      "category": "fallback",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF013",
+      "category": "ambiguous_pronoun",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF014",
+      "category": "conditional_requirement",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF015",
+      "category": "alternative_options",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF016",
+      "category": "out_of_scope",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF017",
+      "category": "ambiguous_asap",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF018",
+      "category": "quantity_conflict",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF019",
+      "category": "currency_and_budget",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF020",
+      "category": "responsibility",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF021",
+      "category": "no_assumption_on_security",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF022",
+      "category": "language_requirement",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF023",
+      "category": "performance_vagueness",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF024",
+      "category": "date_ambiguity",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF025",
+      "category": "not_a_requirement_question",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF026",
+      "category": "duplicate_requirement",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF027",
+      "category": "technical_constraint",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF028",
+      "category": "scope_change_followup",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF029",
+      "category": "sensitive_data_minimization",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "CF030",
+      "category": "empty_or_gibberish",
+      "passed": true,
+      "reasons": []
+    }
+  ]
+}
